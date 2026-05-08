@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JSON + XML Prettifier + IIS Log Parser</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>JSON + XML Prettifier + IIS Log Parser</h1>
+        <p class="tagline">
+          Paste raw JSON, XML, or IIS logs and turn them into clean, readable
+          output. Choose the format, hit prettify or parse, and copy the result.
+        </p>
+      </header>
+
+      <section class="workspace">
+        <div class="panel">
+          <h2>Input</h2>
+          <textarea id="input" placeholder="Paste JSON, XML, or IIS log here..."></textarea>
+          <div class="controls">
+            <button id="pretty-json">Prettify JSON</button>
+            <button id="pretty-xml" class="secondary">Prettify XML</button>
+            <button id="parse-iis" class="secondary">Parse IIS Log</button>
+            <button id="upload-log" class="ghost" type="button">Upload Log File</button>
+            <input id="file-input" type="file" accept=".log,.txt" hidden />
+            <button id="sample" class="ghost">Load sample</button>
+            <button id="clear" class="ghost">Clear</button>
+          </div>
+          <div id="status" class="status">Ready to format.</div>
+          <div class="controls">
+            <div class="tabs">
+              <button id="tab-output" class="tab-button active" type="button">Output</button>
+              <button id="tab-table" class="tab-button" type="button">IIS Log Table</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Visible Fields</h2>
+            <div id="fieldFilters" class="field-filters"></div>
+            <div class="controls">
+              <button id="apply-visible-fields" class="secondary" type="button">Apply Fields</button>
+            </div>
+          </div>
+          <div class="tab-panel active" id="panel-output">
+            <div class="output-shell">
+              <pre id="lineNumbers" class="line-numbers">1</pre>
+              <pre id="output" class="output">Your formatted text will appear here.</pre>
+            </div>
+            <div class="controls">
+              <button id="copy" class="ghost">Copy output</button>
+            </div>
+            <div class="hint">
+              Tip: You can paste JSON, XML, or IIS logs and choose the matching button.
+            </div>
+          </div>
+          <div class="tab-panel" id="panel-table">
+            <div class="table-shell">
+              <table id="logTable" class="log-table">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div id="tableStatus" class="status">Paste IIS log and click Parse IIS Log.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
